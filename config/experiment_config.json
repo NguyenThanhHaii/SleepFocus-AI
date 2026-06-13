@@ -1,0 +1,220 @@
+{
+  "stage": "stage-2-feature-role-mapping-and-experiment-design",
+  "target": "cognitive_performance_score",
+  "problem_type": "regression",
+  "id_columns": [
+    "person_id"
+  ],
+  "target_columns": [
+    "cognitive_performance_score",
+    "sleep_disorder_risk",
+    "felt_rested"
+  ],
+  "excluded_targets": [
+    "sleep_disorder_risk",
+    "felt_rested"
+  ],
+  "forbidden_columns": [
+    "person_id",
+    "cognitive_performance_score",
+    "sleep_disorder_risk",
+    "felt_rested"
+  ],
+  "scenarios": {
+    "full_feature": [
+      "age",
+      "gender",
+      "occupation",
+      "bmi",
+      "country",
+      "sleep_duration_hrs",
+      "sleep_quality_score",
+      "rem_percentage",
+      "deep_sleep_percentage",
+      "sleep_latency_mins",
+      "wake_episodes_per_night",
+      "caffeine_mg_before_bed",
+      "alcohol_units_before_bed",
+      "screen_time_before_bed_mins",
+      "exercise_day",
+      "steps_that_day",
+      "nap_duration_mins",
+      "stress_score",
+      "work_hours_that_day",
+      "chronotype",
+      "mental_health_condition",
+      "heart_rate_resting_bpm",
+      "sleep_aid_used",
+      "shift_work",
+      "room_temperature_celsius",
+      "weekend_sleep_diff_hrs",
+      "season",
+      "day_type"
+    ],
+    "no_sleep_quality": [
+      "age",
+      "gender",
+      "occupation",
+      "bmi",
+      "country",
+      "sleep_duration_hrs",
+      "rem_percentage",
+      "deep_sleep_percentage",
+      "sleep_latency_mins",
+      "wake_episodes_per_night",
+      "caffeine_mg_before_bed",
+      "alcohol_units_before_bed",
+      "screen_time_before_bed_mins",
+      "exercise_day",
+      "steps_that_day",
+      "nap_duration_mins",
+      "stress_score",
+      "work_hours_that_day",
+      "chronotype",
+      "mental_health_condition",
+      "heart_rate_resting_bpm",
+      "sleep_aid_used",
+      "shift_work",
+      "room_temperature_celsius",
+      "weekend_sleep_diff_hrs",
+      "season",
+      "day_type"
+    ],
+    "deployable_feature": [
+      "age",
+      "gender",
+      "occupation",
+      "bmi",
+      "sleep_duration_hrs",
+      "sleep_latency_mins",
+      "wake_episodes_per_night",
+      "caffeine_mg_before_bed",
+      "alcohol_units_before_bed",
+      "screen_time_before_bed_mins",
+      "exercise_day",
+      "steps_that_day",
+      "nap_duration_mins",
+      "stress_score",
+      "work_hours_that_day",
+      "chronotype",
+      "mental_health_condition",
+      "heart_rate_resting_bpm",
+      "sleep_aid_used",
+      "shift_work",
+      "room_temperature_celsius",
+      "weekend_sleep_diff_hrs",
+      "season",
+      "day_type"
+    ],
+    "sleep_architecture_only": [
+      "sleep_duration_hrs",
+      "rem_percentage",
+      "deep_sleep_percentage",
+      "sleep_latency_mins",
+      "wake_episodes_per_night"
+    ],
+    "lifestyle_only": [
+      "caffeine_mg_before_bed",
+      "alcohol_units_before_bed",
+      "screen_time_before_bed_mins",
+      "exercise_day",
+      "steps_that_day",
+      "nap_duration_mins"
+    ],
+    "psychological_only": [
+      "stress_score",
+      "work_hours_that_day",
+      "chronotype",
+      "mental_health_condition"
+    ],
+    "no_psychological_features": [
+      "age",
+      "gender",
+      "occupation",
+      "bmi",
+      "country",
+      "sleep_duration_hrs",
+      "sleep_quality_score",
+      "rem_percentage",
+      "deep_sleep_percentage",
+      "sleep_latency_mins",
+      "wake_episodes_per_night",
+      "caffeine_mg_before_bed",
+      "alcohol_units_before_bed",
+      "screen_time_before_bed_mins",
+      "exercise_day",
+      "steps_that_day",
+      "nap_duration_mins",
+      "heart_rate_resting_bpm",
+      "sleep_aid_used",
+      "shift_work",
+      "room_temperature_celsius",
+      "weekend_sleep_diff_hrs",
+      "season",
+      "day_type"
+    ]
+  },
+  "scenario_metadata": {
+    "full_feature": {
+      "scenario_id": "EXP-01",
+      "purpose": "Maximum-information benchmark using all valid non-target features.",
+      "leakage_focus": "Includes sleep_quality_score; used as the reference for ablation.",
+      "deployment_relevance": "Research benchmark only."
+    },
+    "no_sleep_quality": {
+      "scenario_id": "EXP-02",
+      "purpose": "Test performance after removing the highest-risk rule-derived feature.",
+      "leakage_focus": "Directly tests the effect of sleep_quality_score.",
+      "deployment_relevance": "More conservative than full_feature."
+    },
+    "deployable_feature": {
+      "scenario_id": "EXP-03",
+      "purpose": "Use features that are feasible for a React/API demo input form.",
+      "leakage_focus": "Excludes sleep_quality_score and device-only sleep-stage features.",
+      "deployment_relevance": "Primary candidate for application deployment."
+    },
+    "sleep_architecture_only": {
+      "scenario_id": "EXP-04",
+      "purpose": "Measure predictive signal from objective sleep architecture features.",
+      "leakage_focus": "Excludes sleep_quality_score to avoid composite-score dominance.",
+      "deployment_relevance": "Useful if wearable sleep-stage data is available."
+    },
+    "lifestyle_only": {
+      "scenario_id": "EXP-05",
+      "purpose": "Measure the standalone predictive value of lifestyle behavior.",
+      "leakage_focus": "Low direct leakage risk.",
+      "deployment_relevance": "Useful for behavior-focused recommendations."
+    },
+    "psychological_only": {
+      "scenario_id": "EXP-06",
+      "purpose": "Measure the standalone predictive value of stress and work context.",
+      "leakage_focus": "Monitors dependence on stress_score and related psychological context.",
+      "deployment_relevance": "Useful for stress/workload interpretation."
+    },
+    "no_psychological_features": {
+      "scenario_id": "EXP-07",
+      "purpose": "Test whether the model remains strong without psychological variables.",
+      "leakage_focus": "Checks dependence on stress_score and work_hours_that_day.",
+      "deployment_relevance": "Fallback when psychological inputs are unavailable or sensitive."
+    }
+  },
+  "split": {
+    "train_size": 0.7,
+    "validation_size": 0.15,
+    "test_size": 0.15,
+    "random_state": 42,
+    "stratify_target_quantiles": false
+  },
+  "preprocessing": {
+    "numeric": "SimpleImputer(strategy='median') + StandardScaler()",
+    "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')"
+  },
+  "metrics": {
+    "primary": "MAE",
+    "secondary": [
+      "RMSE",
+      "R2",
+      "MedianAE"
+    ]
+  }
+}
