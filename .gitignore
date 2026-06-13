@@ -15,6 +15,7 @@ env/
 
 # Jupyter
 .ipynb_checkpoints/
+data/processed/*.joblib
 
 # Data and generated artifacts
 # Keep raw dataset only if the project requires it for submission.
