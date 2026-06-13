@@ -1,0 +1,2 @@
+# Draft Docker Compose file. Complete after backend and frontend are implemented.
+services: {}

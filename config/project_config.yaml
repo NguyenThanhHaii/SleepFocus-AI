@@ -1,0 +1,96 @@
+# SleepFocus-AI project configuration
+# This file is the single source of truth for paths, targets, and reproducibility settings.
+
+project:
+  name: SleepFocus-AI
+  version: "2.0.0"
+  problem_type: supervised_regression
+  random_state: 42
+  python_version: "3.11"
+
+runtime:
+  conda_env_name: sleepfocus-ai
+  notebook_kernel_name: sleepfocus-ai
+
+paths:
+  raw_data: data/raw/sleep_health_dataset.csv
+  processed_dir: data/processed
+  notebooks_dir: notebooks
+  tables_dir: reports/tables
+  figures_dir: reports/figures
+  drafts_dir: reports/drafts
+  final_reports_dir: reports/final
+  docs_dir: docs
+  models_dir: models/final
+  experiment_models_dir: models/experiments
+
+targets:
+  primary_regression_target: cognitive_performance_score
+  excluded_targets:
+    - sleep_disorder_risk
+    - felt_rested
+
+columns:
+  identifier:
+    - person_id
+  demographics:
+    - age
+    - gender
+    - occupation
+    - bmi
+    - country
+  sleep_architecture:
+    - sleep_duration_hrs
+    - sleep_quality_score
+    - rem_percentage
+    - deep_sleep_percentage
+    - sleep_latency_mins
+    - wake_episodes_per_night
+  lifestyle:
+    - caffeine_mg_before_bed
+    - alcohol_units_before_bed
+    - screen_time_before_bed_mins
+    - exercise_day
+    - steps_that_day
+    - nap_duration_mins
+  psychological:
+    - stress_score
+    - work_hours_that_day
+    - chronotype
+    - mental_health_condition
+  health_context:
+    - heart_rate_resting_bpm
+    - sleep_aid_used
+    - shift_work
+    - room_temperature_celsius
+    - weekend_sleep_diff_hrs
+  environmental:
+    - season
+    - day_type
+  targets:
+    - cognitive_performance_score
+    - sleep_disorder_risk
+    - felt_rested
+
+splitting:
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15
+  shuffle: true
+
+modeling:
+  metrics:
+    - mae
+    - rmse
+    - r2
+    - median_absolute_error
+  selection_metric: val_mae
+  selection_direction: minimize
+
+risk_controls:
+  possible_leakage_features:
+    - sleep_quality_score
+  non_deployable_or_sensitive_review_features:
+    - mental_health_condition
+    - country
+  disclaimer: "Educational ML prototype only. Not a medical diagnosis or clinical decision system."

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and generated artifacts
+# Keep raw dataset only if the project requires it for submission.
+data/processed/*
+!data/processed/.gitkeep
+reports/tables/*
+!reports/tables/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+reports/drafts/*
+!reports/drafts/.gitkeep
+reports/final/*
+!reports/final/.gitkeep
+models/final/*
+!models/final/.gitkeep
+models/experiments/*
+!models/experiments/.gitkeep
+
+# Frontend
+app/frontend/node_modules/
+app/frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.vscode/.ropeproject/
