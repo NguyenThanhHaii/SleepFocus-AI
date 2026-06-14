@@ -2,41 +2,45 @@
 
 ## Intended use
 
-This model predicts `cognitive_performance_score` from sleep, lifestyle, psychological, demographic, health-context, and environmental features. It is intended for machine-learning research, model benchmarking, explainability analysis, and prototype demonstration.
+SleepFocus-AI predicts `cognitive_performance_score` from sleep and lifestyle-related inputs for machine-learning research, explainability analysis, and prototype demonstration.
 
-## Not intended use
+## Model roles
 
-The model is not a medical diagnostic system and must not be used as a substitute for professional medical advice.
+- `full_feature`: research benchmark and upper-bound performance reference; not the default deployment model.
+- `no_sleep_quality`: leakage-reduced research comparison.
+- `deployable_feature`: prototype candidate and recommended backend/frontend default model.
 
-## Final model
+## Deployment default
 
-- Scenario: `full_feature`
+- Scenario: `deployable_feature`
+- Model role: `prototype_candidate`
 - Model family: `boosting_tree_ensemble`
 - Model name: `hist_gradient_boosting`
 - Loss/objective: `squared_error / absolute_error`
-- Selection rule: `Best model selected by lowest validation MAE. Test set used only for final evaluation.`
+- Selection rule: `Scenario models selected by lowest validation MAE; test set used only for final evaluation.`
 
 ## Test metrics
 
-- MAE: 4.6244
-- RMSE: 5.8035
-- R²: 0.9319
+- MAE: 6.8850
+- RMSE: 8.6429
+- R²: 0.8490
 
 ## Explainability
 
-SHAP was used to explain global and local model behavior. The top input features from the explanation sample are:
+SHAP was used to explain global and local model behavior. The top input features from the deployable explanation sample are:
 
-- sleep_quality_score: mean |SHAP| = 10.4634
-- sleep_duration_hrs: mean |SHAP| = 4.2898
-- exercise_day: mean |SHAP| = 3.9883
-- rem_percentage: mean |SHAP| = 3.0245
-- mental_health_condition: mean |SHAP| = 2.9848
-- deep_sleep_percentage: mean |SHAP| = 2.1616
-- alcohol_units_before_bed: mean |SHAP| = 1.9055
-- stress_score: mean |SHAP| = 1.8173
+- sleep_duration_hrs: mean |SHAP| = 10.6593
+- mental_health_condition: mean |SHAP| = 7.4516
+- exercise_day: mean |SHAP| = 5.5296
+- stress_score: mean |SHAP| = 4.8073
+- alcohol_units_before_bed: mean |SHAP| = 3.6825
+- wake_episodes_per_night: mean |SHAP| = 2.6469
+- room_temperature_celsius: mean |SHAP| = 1.0249
+- sleep_latency_mins: mean |SHAP| = 1.0111
 
-## Limitations
+## Limitations and ethics
 
 - The dataset is synthetic and should not be treated as clinical evidence.
-- Stage 5 identified potential shortcut-learning concern around `sleep_quality_score`.
+- The model is not a medical diagnostic system and must not replace professional medical advice.
+- Sensitive or quasi-sensitive attributes must not be used for discriminatory decision-making.
 - XAI explanations describe model behavior, not causal effects.
