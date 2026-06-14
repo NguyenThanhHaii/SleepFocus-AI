@@ -24,9 +24,33 @@ app = FastAPI(
     description=settings.app_description,
 )
 
+DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+]
+
+
+def resolve_cors_origins() -> list[str]:
+    configured_origins = getattr(settings, "cors_origins", [])
+
+    if configured_origins is None:
+        configured_origins = []
+
+    if isinstance(configured_origins, str):
+        configured_origins = [
+            origin.strip()
+            for origin in configured_origins.split(",")
+            if origin.strip()
+        ]
+
+    return sorted(set(configured_origins) | set(DEFAULT_CORS_ORIGINS))
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=resolve_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
